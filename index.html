@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Habit Tracker</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
 
@@ -40,89 +39,7 @@
     font-size: 14px;
   }
 
-  /* ── LOGIN SCREEN ── */
-  #login-screen {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 2rem;
-    background: var(--bg);
-  }
-
-  .login-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 3rem;
-    max-width: 420px;
-    width: 100%;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
-    text-align: center;
-  }
-
-  .login-logo {
-    font-family: 'DM Serif Display', serif;
-    font-size: 2.6rem;
-    color: var(--text);
-    margin-bottom: 0.25rem;
-    line-height: 1;
-  }
-  .login-logo span { color: var(--green); }
-  .login-tagline { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 2.5rem; font-weight: 300; }
-
-  .btn-google {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    background: var(--surface);
-    border: 1.5px solid var(--border-dark);
-    border-radius: 10px;
-    padding: 0.85rem 1rem;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--text);
-    transition: all 0.2s;
-    margin-bottom: 1rem;
-  }
-  .btn-google:hover { background: var(--bg); border-color: var(--green); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-  .btn-google svg { flex-shrink: 0; }
-
-  .login-divider {
-    display: flex; align-items: center; gap: 0.75rem;
-    color: var(--text-light); font-size: 0.78rem;
-    margin-bottom: 1rem;
-    font-family: 'DM Mono', monospace;
-  }
-  .login-divider::before, .login-divider::after { content:''; flex:1; height:1px; background:var(--border); }
-
-  .login-note {
-    margin-top: 1.5rem;
-    padding: 0.9rem;
-    background: var(--green-light);
-    border-radius: 10px;
-    font-size: 0.8rem;
-    color: var(--green);
-    line-height: 1.55;
-    text-align: left;
-  }
-
-  .login-error {
-    margin-top: 1rem;
-    padding: 0.75rem 1rem;
-    background: #fde8e8;
-    border-radius: 8px;
-    font-size: 0.82rem;
-    color: var(--sync-err);
-    display: none;
-  }
-
-  /* ── SETUP SCREEN (after login, first time) ── */
+  /* ── SETUP SCREEN (first time) ── */
   #setup-screen {
     display: none;
     flex-direction: column;
@@ -275,8 +192,6 @@
   }
   .btn-new-month { background: var(--green); color: white; }
   .btn-new-month:hover { background: var(--green-mid); }
-  .btn-logout { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); }
-  .btn-logout:hover { background: #fde8e8; color: var(--sync-err); border-color: #f5c6c6; }
 
   .sync-pill {
     display: flex; align-items: center; gap: 0.35rem;
@@ -442,30 +357,11 @@
 </head>
 <body>
 
-<!-- LOGIN -->
-<div id="login-screen">
-  <div class="login-card">
-    <div class="login-logo">Habit<span>·</span>Tracker</div>
-    <div class="login-tagline">Track daily. Sync everywhere.</div>
-
-    <button class="btn-google" onclick="signInWithGoogle()">
-      <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.707A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.707V4.961H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.039l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.961L3.964 6.293C4.672 4.166 6.656 3.58 9 3.58z"/></svg>
-      Continue with Google
-    </button>
-
-    <div id="login-error" class="login-error"></div>
-
-    <div class="login-note">
-      🔒 Your data is private and tied to your Google account. Sign in on any device to access your habits.
-    </div>
-  </div>
-</div>
-
-<!-- SETUP (first time after login) -->
+<!-- SETUP (first time) -->
 <div id="setup-screen">
   <div class="setup-card">
     <div class="setup-logo">Habit<span>·</span>Tracker</div>
-    <div class="setup-tagline">Welcome! Let's get you started.</div>
+    <div class="setup-tagline">Welcome! Your habits are saved locally in this browser.</div>
 
     <div class="setup-field">
       <label class="setup-label">Your Name</label>
@@ -497,9 +393,8 @@
         <button class="btn-sidebar btn-new-month" onclick="openNewMonthModal()">+ New Month</button>
         <div class="sync-pill" id="sync-pill-sidebar">
           <div class="sync-dot"></div>
-          <span id="sync-text-sidebar">Not synced</span>
+          <span id="sync-text-sidebar">Saved locally</span>
         </div>
-        <button class="btn-sidebar btn-logout" onclick="logout()">Sign Out</button>
       </div>
     </aside>
 
@@ -515,7 +410,7 @@
           <div class="header-meta" id="display-date"></div>
           <div class="sync-pill" id="sync-pill-header">
             <div class="sync-dot"></div>
-            <span id="sync-text-header">Not synced</span>
+            <span id="sync-text-header">Saved locally</span>
           </div>
         </div>
       </div>
@@ -563,7 +458,6 @@
   <!-- Mobile bar -->
   <div class="mobile-bar">
     <button class="btn-sidebar btn-new-month" onclick="openNewMonthModal()">+ Month</button>
-    <button class="btn-sidebar btn-logout" onclick="logout()" style="flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text-muted)">Sign Out</button>
   </div>
 </div>
 
@@ -584,26 +478,18 @@
 
 <script>
 // ═══════════════════════════════════════
-// SUPABASE INIT
-// ═══════════════════════════════════════
-const SUPABASE_URL = 'https://nlsqzvdginwsiydchwoh.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5sc3F6dmRnaW53c2l5ZGNod29oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUyMjU3MzcsImV4cCI6MjA5MDgwMTczN30.tbmcZCzxN1pLbye9V2e6_QmHpWA3bVgmaHLLn7sbqAY';
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-// ═══════════════════════════════════════
 // CONSTANTS
 // ═══════════════════════════════════════
 const DAYS = 31;
 const NUM_HABITS = 10;
 const SLEEP_ROWS = [9, 8, 7, 6, 5];
+const MONTH_KEY_RE = /^ht_\d{4}_\d{2}$/;
 
 let currentMonthKey = '';
 let isReadOnly = false;
 let chart = null;
 let userName = '';
-let currentUser = null;
-let monthKeys = []; // ordered list of keys from DB
-let syncDebounce = null;
+let monthKeys = []; // ordered list of keys from localStorage
 
 // ═══════════════════════════════════════
 // DATA HELPERS
@@ -624,130 +510,75 @@ function blankData(label, name, habits) {
   };
 }
 
-// ── Supabase DB helpers ──
-async function dbLoad(monthKey) {
-  const { data, error } = await sb
-    .from('habit_data')
-    .select('data')
-    .eq('user_id', currentUser.id)
-    .eq('month_key', monthKey)
-    .single();
-  if (error || !data) return null;
-  return data.data;
+// ── Browser localStorage helpers ──
+function dbLoad(monthKey) {
+  try {
+    const raw = localStorage.getItem(monthKey);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
 }
 
-async function dbSave(monthKey, payload) {
-  const { error } = await sb
-    .from('habit_data')
-    .upsert({ user_id: currentUser.id, month_key: monthKey, data: payload, updated_at: new Date().toISOString() },
-             { onConflict: 'user_id,month_key' });
-  if (error) throw error;
+function dbSave(monthKey, payload) {
+  localStorage.setItem(monthKey, JSON.stringify(payload));
 }
 
-async function dbAllKeys() {
-  const { data, error } = await sb
-    .from('habit_data')
-    .select('month_key')
-    .eq('user_id', currentUser.id)
-    .order('month_key', { ascending: false });
-  if (error || !data) return [];
-  return data.map(r => r.month_key);
+function dbAllKeys() {
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && MONTH_KEY_RE.test(k)) keys.push(k);
+  }
+  return keys.sort().reverse();
 }
 
 // in-memory cache for current session
 const cache = {};
 async function loadMonth_data(key) {
   if (cache[key]) return cache[key];
-  const d = await dbLoad(key);
+  const d = dbLoad(key);
   if (d) cache[key] = d;
   return d;
 }
 async function saveMonth_data(key, val) {
   cache[key] = val;
-  await dbSave(key, val);
-}
-
-// ═══════════════════════════════════════
-// AUTH
-// ═══════════════════════════════════════
-async function signInWithGoogle() {
-  const { error } = await sb.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: window.location.href }
-  });
-  if (error) {
-    const el = document.getElementById('login-error');
-    el.textContent = 'Sign-in failed: ' + error.message;
-    el.style.display = 'block';
-  }
-}
-
-async function logout() {
-  await sb.auth.signOut();
-  Object.keys(cache).forEach(k => delete cache[k]);
-  currentUser = null; userName = '';
-  showScreen('login-screen');
+  dbSave(key, val);
 }
 
 // ═══════════════════════════════════════
 // BOOT
 // ═══════════════════════════════════════
-window.addEventListener('DOMContentLoaded', async () => {
-  showScreen('loading-screen');
-  setLoadingText('Checking session…');
-
-  // Handle OAuth redirect (hash or search params)
-  const { data: { session } } = await sb.auth.getSession();
-
-  if (session) {
-    currentUser = session.user;
-    await onSignedIn();
-  } else {
-    showScreen('login-screen');
-  }
-
-  // Listen for auth changes (e.g. after Google redirect)
-  sb.auth.onAuthStateChange(async (event, session) => {
-    if (event === 'SIGNED_IN' && session && !currentUser) {
-      currentUser = session.user;
-      await onSignedIn();
-    }
-  });
-
+window.addEventListener('DOMContentLoaded', () => {
   const now = new Date();
   document.getElementById('setup-month').value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-});
 
-async function onSignedIn() {
-  showScreen('loading-screen');
-  setLoadingText('Loading your data…');
-
-  // Check if user has any data at all
-  monthKeys = await dbAllKeys();
+  try {
+    monthKeys = dbAllKeys();
+  } catch (e) {
+    showScreen('setup-screen');
+    showToast('Browser storage is unavailable.', 'error');
+    return;
+  }
 
   if (monthKeys.length === 0) {
-    // Brand new user — show setup
-    // Pre-fill name from Google profile
-    const meta = currentUser.user_metadata;
-    if (meta && meta.full_name) {
-      document.getElementById('setup-name').value = meta.full_name.split(' ')[0];
-    }
     showScreen('setup-screen');
   } else {
-    // Returning user — load stored name
-    const latest = await dbLoad(monthKeys[0]);
+    const latest = dbLoad(monthKeys[0]);
     if (latest && latest.name) userName = latest.name;
     const key = curKey();
     if (!monthKeys.includes(key)) {
-      // New month not yet created — create it carrying habit names
-      const prevData = await dbLoad(monthKeys[0]);
-      const newData = blankData(fmtLabel(...keyToYM(key)), userName, prevData ? [...prevData.habits] : Array(NUM_HABITS).fill(''));
-      await saveMonth_data(key, newData);
-      monthKeys.unshift(key);
+      const newData = blankData(fmtLabel(...keyToYM(key)), userName, latest ? [...latest.habits] : Array(NUM_HABITS).fill(''));
+      try {
+        saveMonth_data(key, newData);
+        monthKeys.unshift(key);
+      } catch (e) {
+        showToast('Could not save to browser storage.', 'error');
+      }
     }
     showAppScreen(key);
   }
-}
+});
 
 async function startApp() {
   const name = document.getElementById('setup-name').value.trim();
@@ -756,16 +587,23 @@ async function startApp() {
   userName = name;
   showScreen('loading-screen');
   setLoadingText('Setting up your tracker…');
-  const [y,m] = monthVal.split('-').map(Number);
+  const now = new Date();
+  const [y,m] = monthVal ? monthVal.split('-').map(Number) : [now.getFullYear(), now.getMonth()+1];
   const key = mkKey(y,m);
   const data = blankData(fmtLabel(y,m), userName, Array(NUM_HABITS).fill(''));
-  await saveMonth_data(key, data);
+  try {
+    await saveMonth_data(key, data);
+  } catch (e) {
+    showScreen('setup-screen');
+    showToast('Could not save to browser storage.', 'error');
+    return;
+  }
   monthKeys = [key];
   showAppScreen(key);
 }
 
 // ═══════════════════════════════════════
-// SYNC STATUS UI
+// SAVE STATUS UI
 // ═══════════════════════════════════════
 function setSyncStatus(state, text) {
   ['sync-pill-sidebar','sync-pill-header'].forEach(id=>{
@@ -780,24 +618,20 @@ function setSyncStatus(state, text) {
 }
 
 function schedulePush(key, data) {
-  setSyncStatus('syncing', 'Saving…');
-  clearTimeout(syncDebounce);
-  syncDebounce = setTimeout(async () => {
-    try {
-      await dbSave(key, data);
-      setSyncStatus('synced', 'Saved ' + new Date().toLocaleTimeString());
-    } catch(e) {
-      setSyncStatus('error', 'Save failed');
-      showToast('Could not save. Check connection.', 'error');
-    }
-  }, 1200);
+  try {
+    dbSave(key, data);
+    setSyncStatus('synced', 'Saved ' + new Date().toLocaleTimeString());
+  } catch(e) {
+    setSyncStatus('error', 'Save failed');
+    showToast('Could not save to browser storage.', 'error');
+  }
 }
 
 // ═══════════════════════════════════════
 // SCREEN HELPERS
 // ═══════════════════════════════════════
 function showScreen(id) {
-  ['login-screen','setup-screen','loading-screen','app'].forEach(s => {
+  ['setup-screen','loading-screen','app'].forEach(s => {
     const el = document.getElementById(s);
     if (el) el.style.display = 'none';
   });
